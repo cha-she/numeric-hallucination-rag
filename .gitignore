@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- project-specific ----
+# Raw datasets are downloaded, not committed (see README).
+data/raw/*
+!data/raw/README.md
+# Model checkpoints downloaded by detectors
+ckpts/

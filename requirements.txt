@@ -1,0 +1,5 @@
+# Local work: data handling, number checking, tests.
+# The heavy detector models run in Google Colab and are installed in the notebooks.
+pandas>=2.2
+pint>=0.24
+pytest>=8.0
