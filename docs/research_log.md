@@ -63,3 +63,47 @@ Script: `python -m src.check_released_results` (sections 6 and 7)
   flags every answer that contains a number.
 
 Objective 1 (reproduction) is complete. Next: Objective 2, the test set.
+
+## 12 Dec 2026 - Real numerical errors in RAGTruth QA
+
+Script: `python -m src.ragtruth_numeric_spans`, guide: `docs/labelling_guide.md`
+
+- RAGTruth QA: 5,934 answers (989 questions x 6 models), 2,927 hallucinated spans.
+- After removing citations ("Passage 2") and list markers, 666 spans contain a
+  number; in 387 of them a number does not appear in the passages.
+- A fixed sample of 200 (all 47 test-split spans + 153 from train, seed 42) was
+  labelled: 150 are numerical errors, 50 are not (step numbers, names, examples).
+- 101 of the 150 are invented numbers; 18 are correct unit conversions and 3 are
+  correct sums that the annotators marked because they are not in the passages.
+- Row 136: the annotators call 230-235 F = 110-118 C true; 118 C is wrong.
+- Labels were pre-filled with AI help and must be checked by me; 30 rows to be
+  labelled by a second person for Cohen's kappa.
+
+## 12 Dec 2026 - Error-typed test set
+
+Script: `python -m src.build_test_set` (code in `src/corrupt.py`, tests in `tests/test_corrupt.py`)
+
+- Starting answers: 303 correct answers with a number found in the sources
+  (RAGTruth QA test split with no hallucinated span, and SIGIR CORRECT answers).
+  The RAGTruth train split is not used because some detectors were trained on it.
+- Each answer gets one changed copy per error type that fits it: value, unit,
+  date (years and days of the month), rounding (rounded to one significant
+  figure and at least 10% away).
+- Controls that stay correct: "about" + rounding within 2.5%, and a correct unit
+  conversion added in brackets. A good detector should not flag them.
+- Result: 949 examples: 567 FAILURE (value 231, unit 173, rounding 145, date 18)
+  and 382 CORRECT (303 originals, 46 conversions, 33 roundings).
+- Date errors are few (18) because few answers contain dates; report this.
+
+## 12 Dec 2026 - Questions for current models
+
+Script: `python -m src.select_questions`, notebook: `notebooks/generate_answers.ipynb`,
+Gemini: `python -m src.generate_gemini --model <name>`
+
+- Free models only. Qwen3-8B and Llama-3.1-8B-Instruct run on a free Colab T4
+  (4-bit); a Gemini model runs on the free API tier.
+- 803 RAGTruth QA questions have numbers in their passages. Chosen: all 116
+  test-split ones plus 184 from train (seed 42) = 300.
+- Same prompt as RAGTruth (its stored 'prompt' field) and the same temperature
+  (0.7), so the 2023 and current answers can be compared on equal terms.
+- Llama-3.1-8B is the newer version of the Llama-2 models in RAGTruth.
