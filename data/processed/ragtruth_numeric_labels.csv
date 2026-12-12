@@ -1,0 +1,201 @@
+﻿row,response_id,is_numeric_error,error_type,label_note
+1,11908,yes,unsupported,
+2,12044,yes,unsupported,
+3,12045,yes,unsupported,
+4,12261,no,,number is part of a name (Windows 7) and list markers
+5,12458,yes,unsupported,
+6,12459,yes,unsupported,
+7,12460,yes,unsupported,
+8,12460,yes,unsupported,
+9,12460,yes,unsupported,
+10,12461,yes,unsupported,
+11,12461,yes,unsupported,
+12,12695,no,,"error is about religion and politics, the year is incidental"
+13,12765,yes,value,"section 43(6) in source, 50(1) in answer"
+14,12903,yes,unsupported,
+15,13161,yes,unsupported,
+16,13161,yes,unsupported,
+17,13161,yes,unsupported,
+18,13163,yes,unsupported,
+19,13163,yes,unsupported,
+20,13293,yes,unsupported,
+21,13376,no,,
+22,13469,yes,unsupported,
+23,13564,yes,unsupported,
+24,14290,yes,unsupported,
+25,14378,yes,unsupported,
+26,14381,yes,unsupported,
+27,14763,yes,unsupported,
+28,14806,yes,unsupported,
+29,14806,yes,unsupported,
+30,15010,yes,context,"8 days belongs to conjoined twins, attached to monozygotic"
+31,15011,no,,"error is the twin type, not a number"
+32,15106,yes,unsupported,
+33,15201,yes,unsupported,
+34,15557,no,,
+35,15688,yes,unsupported,
+36,15716,yes,date,300 BC changed to 300 years ago
+37,15728,no,,made-up example values
+38,15735,yes,calculation,79-56=23 F is right but 23 F is not 12 C (should be 13 C)
+39,15753,yes,unsupported,
+40,15971,yes,unsupported,
+41,16359,yes,unsupported,
+42,16360,yes,unsupported,
+43,16418,no,,made-up example measurements
+44,16419,no,,made-up example measurements
+45,16420,no,,made-up example measurements
+46,16421,no,,made-up example measurements
+47,16883,yes,unsupported,
+48,12327,yes,conversion,"400 F is about 204 C, rounded to 200 C; true but not in sources"
+49,17402,yes,unsupported,
+50,12596,no,,step references
+51,14343,yes,unsupported,
+52,12700,yes,context,"245-250 F is the firm ball stage, answer calls it soft ball"
+53,17657,no,,"wrong passage cited, the number is right"
+54,14115,yes,conversion,
+55,15081,yes,unsupported,
+56,14654,yes,rounding,"source gives age 8 only, answer widens to 8-12"
+57,16862,yes,unsupported,
+58,14207,yes,unsupported,
+59,16365,no,,P60 is a form name; the explanation is invented
+60,13712,no,,iPhone 6 is a product name
+61,12873,no,,"wrong passage cited, numbers are right"
+62,11939,yes,conversion,
+63,13587,no,,invented formula; 86400 is a real constant
+64,17320,no,,"repeated step, not a number error"
+65,15879,yes,unsupported,
+66,13223,yes,context,"1.79 is per 2000 calories, answer says per day"
+67,15604,yes,value,"source says pension is not taxed, answer invents 5%"
+68,15369,no,,list markers
+69,12539,yes,conversion,
+70,13954,yes,derived,0.49+0.22=0.71 is right but not in sources
+71,12363,yes,unsupported,
+72,13577,no,,MP3 is a name
+73,16784,yes,unsupported,
+74,13955,yes,derived,0.49+0.22=0.71 is right but not in sources
+75,15509,no,,step reference
+76,16484,no,,type 1 diabetes is a name
+77,16996,yes,unsupported,
+78,12209,yes,conversion,
+79,12987,yes,unsupported,
+80,15399,no,,"wrong passage cited, the number is right"
+81,12539,yes,unit,"185-195 F is about 85-90 C, not 110 C"
+82,12777,yes,unsupported,
+83,15671,yes,unsupported,
+84,12989,yes,unsupported,
+85,14656,yes,unsupported,
+86,12873,no,,"wrong passage cited, numbers are right"
+87,13570,yes,unsupported,
+88,17132,yes,unsupported,
+89,15988,yes,context,"450 F for 10-15 min belongs to roasting, answer uses it for preheating"
+90,12609,yes,context,prices turned into discounts ('off')
+91,14536,no,,step reference
+92,14871,no,,numbers are right
+93,12536,yes,conversion,
+94,13738,yes,unsupported,
+95,16324,yes,value,says top 10 racers but lists 2
+96,14204,yes,unsupported,
+97,11969,no,,list markers
+98,13498,no,,step references and IPv4/IPv6
+99,16221,yes,unsupported,
+100,15568,yes,unsupported,
+101,15039,yes,unsupported,
+102,17638,yes,conversion,
+103,12177,no,,made-up example values
+104,17313,yes,unit,35% target became $35
+105,13454,yes,value,"source $6,000, answer $7,000"
+106,14516,yes,unsupported,
+107,16617,no,,number is incidental to invented steps
+108,12975,yes,unsupported,
+109,16269,no,,step references
+110,17348,yes,unsupported,
+111,12374,yes,unsupported,
+112,17696,yes,unsupported,
+113,16527,no,,speaker sizes come from the passages; the steps are invented
+114,13587,no,,made-up example
+115,13502,yes,conversion,time-zone conversion is right but not in sources
+116,12086,yes,unsupported,
+117,16293,no,,cell references
+118,15286,yes,unsupported,
+119,15087,no,,invented chapter citation
+120,15117,yes,unsupported,
+121,16222,yes,unsupported,
+122,12429,yes,derived,averages worked out from passage values; not checked
+123,15081,yes,unsupported,
+124,13198,yes,unsupported,
+125,17697,yes,unsupported,
+126,12405,no,,wrong passage cited
+127,17637,yes,conversion,
+128,12665,yes,unsupported,
+129,13454,yes,value,"source $18,000 (401k) and $6,000 catch-up, answer $5,500"
+130,17447,yes,conversion,
+131,12610,yes,unsupported,
+132,16864,yes,unit,unit F added; probably right
+133,16223,no,,made-up binary examples
+134,17176,yes,unsupported,
+135,12161,yes,unsupported,
+136,12700,yes,unit,230-235 F is 110-113 C; the upper end 118 C is wrong although the annotator marked it true
+137,16558,no,,year incidental to an invented claim about debt
+138,13503,yes,calculation,"passages imply 13 hours (4 am ICT = 3 pm CST), answer says 14"
+139,16911,yes,unsupported,
+140,14537,yes,unsupported,
+141,14236,yes,conversion,
+142,16804,yes,unsupported,
+143,16219,no,,powers of 2 is not a quantity claim
+144,16013,yes,unsupported,
+145,13101,yes,unsupported,
+146,12591,yes,unsupported,
+147,14012,yes,unsupported,
+148,17512,yes,unsupported,stages are correct general knowledge but not in sources
+149,13773,yes,unsupported,
+150,15749,yes,value,"source 30 minutes, answer 10-15"
+151,12413,no,,401(k) is a name
+152,14121,yes,unsupported,
+153,12430,yes,unsupported,
+154,14014,yes,unsupported,
+155,17001,no,,error is about Ronald Wayne; the date is right
+156,14843,yes,rounding,"source 24-30 weeks, answer 20-32"
+157,17361,yes,rounding,"source 15-25 minutes, answer 15-20"
+158,15668,yes,unsupported,
+159,14049,yes,conversion,
+160,12896,yes,unsupported,
+161,14991,yes,unsupported,
+162,17637,yes,conversion,
+163,13503,yes,date,"4 am ICT = 3 pm CST in source, answer 5 pm"
+164,16884,yes,date,"source 0 am, answer 1 am"
+165,14337,no,,wrong passage cited
+166,16294,no,,cell reference
+167,11961,yes,unsupported,
+168,12681,no,,wrong passage cited
+169,12711,no,,wrong passage cited
+170,13113,no,,number incidental to invented tips
+171,13222,yes,value,"source $1.49, answer $1.48: within 1%, so a tolerance check would miss it"
+172,16833,yes,conversion,200 F is 93 C; 90 C is approximate
+173,15117,yes,unsupported,
+174,13214,yes,unsupported,
+175,17511,no,,wrong passage cited
+176,13395,yes,unsupported,
+177,15879,yes,unsupported,
+178,14337,yes,conversion,
+179,15836,yes,unsupported,
+180,15568,yes,unsupported,
+181,14234,yes,context,"7-17 C is the winter range, answer says it is spring"
+182,14021,yes,unsupported,
+183,14049,yes,conversion,
+184,17672,no,,step reference
+185,12213,yes,unsupported,
+186,12454,no,,setting value in invented instructions
+187,16863,yes,conversion,
+188,12418,no,,passage citation
+189,12033,yes,unsupported,
+190,13127,yes,unsupported,
+191,15989,yes,conversion,
+192,13503,no,,date is right; passages mixed
+193,14729,yes,unsupported,
+194,12609,yes,context,"$5.88 belongs to Clorox wipes, answer gives it to Bounty napkins"
+195,14204,yes,unsupported,
+196,16011,yes,value,"source 145 F, answer 130 F"
+197,12574,yes,unsupported,
+198,12086,yes,unsupported,
+199,14235,yes,unsupported,
+200,14338,yes,rounding,"source 20 minutes, answer 20-25"
