@@ -41,3 +41,19 @@ def to_binary(df):
 def load_released_predictions():
     """The author's saved predictions, including the number heuristic (number_pred)."""
     return pd.read_csv(DATA_DIR / "baseline_predictions_detailed.csv")
+
+
+def load_all_released_predictions():
+    """All four published methods side by side, one row per answer (461 rows).
+
+    number_pred    - number heuristic          (baseline_predictions_detailed.csv)
+    semantic_pred  - semantic similarity       (embedding_predictions_detailed.csv)
+    bertscore_pred - BERTScore                 (embedding_predictions_detailed.csv)
+    gpt_pred       - GPT-4o-mini judge         (gpt4o_mini_results.csv)
+    """
+    numbers = load_released_predictions()[["query_id", "binary_label", "has_number", "number_pred"]]
+    embedding = pd.read_csv(DATA_DIR / "embedding_predictions_detailed.csv")[
+        ["query_id", "semantic_pred", "bertscore_pred"]]
+    gpt = pd.read_csv(DATA_DIR / "gpt4o_mini_results.csv")[["query_id", "gpt4o_mini_pred"]]
+    gpt = gpt.rename(columns={"gpt4o_mini_pred": "gpt_pred"})
+    return numbers.merge(embedding, on="query_id").merge(gpt, on="query_id")
