@@ -3,3 +3,6 @@
 pandas>=2.2
 pint>=0.24
 pytest>=8.0
+
+# Answers from Gemini (src/generate_gemini.py); optional
+google-genai>=1.0

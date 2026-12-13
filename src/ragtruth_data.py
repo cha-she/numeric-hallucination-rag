@@ -28,5 +28,6 @@ def load_qa():
     sources["question"] = sources["source_info"].map(lambda info: info["question"])
     sources["passages"] = sources["source_info"].map(lambda info: info["passages"])
 
-    qa = responses.merge(sources[["source_id", "question", "passages"]], on="source_id")
-    return qa[["id", "source_id", "model", "split", "question", "passages", "response", "labels"]].reset_index(drop=True)
+    qa = responses.merge(sources[["source_id", "question", "passages", "prompt"]], on="source_id")
+    return qa[["id", "source_id", "model", "split", "question", "passages", "prompt", "response",
+               "labels"]].reset_index(drop=True)
