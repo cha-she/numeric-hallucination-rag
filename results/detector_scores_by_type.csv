@@ -1,0 +1,8 @@
+type,n,flag_any_number,exact_match
+value,231,100.0,16.9
+unit,173,100.0,0.0
+date,18,100.0,44.4
+rounding,145,100.0,11.0
+original,303,100.0,0.7
+ok_rounding,33,100.0,18.2
+ok_conversion,46,100.0,0.0

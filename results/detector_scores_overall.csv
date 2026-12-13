@@ -1,0 +1,3 @@
+detector,n,precision,recall,f1,false_alarm_rate,ms_per_answer
+flag_any_number,949,0.597,1.0,0.748,1.0,
+exact_match,949,0.887,0.111,0.197,0.021,
