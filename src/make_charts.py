@@ -1,6 +1,6 @@
 """Charts for the slides and the report, from the score tables in results/.
 
-Run after python -m src.score_detectors:
+Run after python -m src.score_detectors (and src.compare_models for the model chart):
     python -m src.make_charts
 """
 from pathlib import Path
@@ -83,10 +83,35 @@ def by_type_chart():
     plt.close(fig)
 
 
+def model_chart():
+    table = pd.read_csv(RESULTS / "model_comparison.csv")
+    if not (table["year"] > 2023).any():
+        return
+    pretty = {"gpt-4-0613": "GPT-4", "gpt-3.5-turbo-0613": "GPT-3.5", "llama-2-70b-chat": "Llama-2-70B",
+              "llama-2-13b-chat": "Llama-2-13B", "llama-2-7b-chat": "Llama-2-7B",
+              "mistral-7B-instruct": "Mistral-7B"}
+    table["label"] = [pretty.get(m, m.split(" (")[0]) + f"  ({y})" for m, y in zip(table["model"], table["year"])]
+    table = table.sort_values(["year", "flagged_pct"], ascending=[True, False])[::-1]
+    colours = [COLOURS["numcheck"] if y > 2023 else OTHER for y in table["year"]]
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    ax.barh(table["label"], table["flagged_pct"], color=colours, height=0.6, edgecolor="white", linewidth=2)
+    for y, (v, n) in enumerate(zip(table["flagged_pct"], table["with_numbers"])):
+        ax.text(v + 0.4, y, f"{v:.1f}%   (n = {n})", va="center", color=TEXT, fontsize=10)
+    ax.set_xlim(0, 36)
+    ax.set_title("Answers with numbers that the checker flags, same 300 questions",
+                 loc="left", fontsize=12, color=TEXT)
+    tidy(ax)
+    fig.text(0.01, 0.01, "n = answers that contain a number.  Grey: 2023 models (RAGTruth).  Blue: current free models.", color=MUTED, fontsize=10)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.savefig(CHARTS / "models_2023_vs_current.png", dpi=200)
+    plt.close(fig)
+
+
 def main():
     CHARTS.mkdir(parents=True, exist_ok=True)
     overall_chart()
     by_type_chart()
+    model_chart()
     print("Saved charts to results/charts/")
 
 

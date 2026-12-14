@@ -1,5 +1,17 @@
 # Progress demo - 15 Dec 2026
 
+## What to show (pick by the time you get)
+
+| Time given | Show |
+|---|---|
+| 3-5 min | Slides 2, 5, 6, 8 (problem, detectors, my checker, what is left) + `python -m src.demo` |
+| 8-10 min | All 8 slides + live demo (recommended) |
+| They ask for detail | `docs/research_explained.md` (every step and result) and the two charts in `results/charts/` |
+| Live demo fails | Screenshot or screen recording of `python -m src.demo` made the night before |
+
+Slides (8): cover · problem · Objective 1 SIGIR · Objective 2 benchmark · Objective 3 detectors ·
+Objective 4 my checker · honest evaluation · live demo and what is left. Speaker notes are under each slide.
+
 ## Order of the demo (about 8-10 minutes)
 
 1. **Problem (1 min).** RAG answers can get numbers wrong in ways that sound right:
@@ -85,7 +97,7 @@
 (Done today: all detectors and the hybrid on SIGIR 461, compared with the
 published F1 0.616.)
 
-1. Llama-3.1-8B answers (access granted) and the 2023 vs 2025 error-rate comparison.
+1. Hand-check all current-model answers with numbers (Llama-3.1-8B done: refuses 52%, 0% flagged, 1 context error found by hand).
 2. Check the 200 labels myself; second labeller for 30 rows; Cohen's kappa.
 3. Literature table: how each detector handles numbers.
 4. Better context matching (tolerance sensitivity done: results are stable).

@@ -73,3 +73,10 @@ def test_steps_phone_numbers_and_forms_are_not_quantities():
 
 def test_no_numbers():
     assert verdict("It depends on the oven.") == "NO_NUMBERS"
+
+
+def test_price_after_dots_is_found():
+    passage = "A small amount of materials……..£180.00."
+    assert [q.number for q in extract_quantities(passage)] == [180.0]
+    assert verdict("It costs £180.00.", passage) == "CORRECT"
+    assert extract_quantities("It is .5 cm thick") == []     # unchanged: a bare number after a dot is skipped

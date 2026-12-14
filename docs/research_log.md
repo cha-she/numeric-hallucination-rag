@@ -199,3 +199,45 @@ Code: `src/numcheck.py`, tests `tests/test_numcheck.py`, scores
   in 2 the flag is on another number in the answer (the original answer is
   flagged too), in 2 the rounded number has no shared context word with the
   passage (for example the answer is only "about $75,000").
+
+## 14 Dec 2026 - Error analysis of the checker's misses (benchmark checks)
+- 53 planted errors are missed: rounding 32, unit 11, value 10. Reading them:
+  - Most are context errors: the changed number exists in the passage for
+    another thing ("10 minutes to prep" supports a changed cook time of 10).
+  - About 10 planted errors are not really errors: the new value is the other
+    end of a range in the passage ("simmer for 15 to 20 minutes", 15 -> 20;
+    "20 to 25 minutes", 25 -> 20). These labels should be CORRECT.
+  - "79 degrees Fahrenheit" -> "Celsius" where the passage gives no scale.
+- Some "correct conversion" controls are rounded to whole units, which is too
+  coarse for small numbers: "2 feet (1 meters)" (really 0.61 m), "6 feet
+  (2 meters)" (1.83 m), "5 feet (2 meters)". The checker accepts them because
+  it compares at the answer's precision. A stricter rule for converted values
+  (3% after conversion) was tried: it fixes "2 meters" being matched to
+  "8 feet" (2.44 m) but flags these weak controls (ok_conversion 6.5% -> 28.3%),
+  so it was reverted until the controls are fixed.
+- Benchmark version 2 (planned): drop range-endpoint changes, write
+  conversions to one decimal place for numbers under 10, rerun the three
+  detectors in Colab, then apply the stricter conversion rule.
+
+## 15 Dec 2026 - 2023 models vs current models (Llama-3.1-8B added)
+Script: `python -m src.compare_models` (results/model_comparison.csv)
+- Llama-3.1-8B-Instruct answered the same 300 questions (Colab, 4-bit, same
+  prompt and temperature as RAGTruth). It says "Unable to answer based on
+  given passages" in 156 of 300 answers (52%), so only 52 answers contain a number.
+- The number checker was run on all eight models' answers to these 300
+  questions. % of answers with numbers that it flags:
+  - 2023: GPT-4 0.0%, GPT-3.5 2.6%, Llama-2-70B 12.2%, Llama-2-13B 17.0%,
+    Llama-2-7B 22.7%, Mistral-7B 24.6%.
+  - Current: Qwen3-8B 2.6% (3 flags, all real by hand), Llama-3.1-8B 0.0%.
+- The checker's rates follow RAGTruth's human labels for the 2023 models
+  (answers with a marked span containing a number: 0.7% to 23.1%).
+- So current 8B open models make far fewer number errors than 2023 open
+  models of the same size (2.6% and 0% vs 13-25%), close to GPT-3.5/GPT-4.
+  Llama-3.1 mostly avoids errors by refusing to answer.
+- Reading Llama's answers found one real error the checker misses: Job 1 is
+  given the price of Job 4 (£180.00), a context error. So 0% flagged is a
+  lower bound; a full hand check of all current-model answers with numbers
+  (115 Qwen + 52 Llama) is still to do.
+- Bug found and fixed on this new data: a price right after dots
+  ("materials……..£180.00") was not read. After the fix all earlier results
+  are unchanged; two 2023 models lose one flag each. Test added (34 pass).

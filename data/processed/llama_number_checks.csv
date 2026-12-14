@@ -1,0 +1,2 @@
+source_id,question,checker_verdict,hand_verdict,error_type,note
+15471,how to price a tiling job,CORRECT,error,context,"Says Job 1 (tiling the bathroom) costs £180.00; in the passage £180.00 is the price of Job 4 (the kitchen wall). The number exists in the passage, so the checker accepts it: a context error"

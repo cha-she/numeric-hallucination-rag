@@ -76,7 +76,8 @@ CURRENCIES = {"$": "USD", "£": "GBP", "€": "EUR"}
 
 NUMBER = r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?"
 QUANTITY = re.compile(
-    r"(?<![\w.,\-/:$£€])(?P<cur>[$£€])?(?P<num>" + NUMBER + r")"
+    # a currency sign may follow a dot ("materials……..£180.00"); a bare number may not (".5")
+    r"(?:(?<![\w,\-/:$£€])(?=[$£€])|(?<![\w.,\-/:$£€]))(?P<cur>[$£€])?(?P<num>" + NUMBER + r")"
     r"(?:\s?(?:-|–|to|or|and)\s?(?P<cur2>[$£€])?(?P<num2>" + NUMBER + r"))?"
     r"(?:\s(?P<scale>thousand|million|billion|trillion)\b)?"
     r"(?P<pct>\s?(?:%|percent\b|per cent\b))?"

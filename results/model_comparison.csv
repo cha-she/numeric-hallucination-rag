@@ -1,0 +1,9 @@
+model,year,answers,refused,with_numbers,flagged,flagged_pct,human_numeric,human_numeric_pct,confirmed,confirmed_pct
+gpt-3.5-turbo-0613,2023,300,34,115,3,2.6,4.0,3.5,,
+gpt-4-0613,2023,300,12,147,0,0.0,1.0,0.7,,
+llama-2-13b-chat,2023,300,22,141,24,17.0,31.0,22.0,,
+llama-2-70b-chat,2023,300,32,139,17,12.2,23.0,16.5,,
+llama-2-7b-chat,2023,300,128,163,37,22.7,36.0,22.1,,
+mistral-7B-instruct,2023,300,33,130,32,24.6,30.0,23.1,,
+Qwen3-8B (2025),2025,300,14,115,3,2.6,,,3.0,2.6
+Llama-3.1-8B (2024),2024,300,156,52,0,0.0,,,0.0,0.0
