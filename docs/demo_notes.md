@@ -68,8 +68,10 @@
   "450°F (232°C)" says the same thing as the passage; flagging it would make the
   detector fire on correct, helpful answers. This is a stated design choice.
 - *Why 10% for "about"?* Planted correct roundings are within 2.5%, planted
-  rounding errors are 10% or more away; 10% sits at that boundary. The value
-  can be varied as a sensitivity check (future work).
+  rounding errors are 10% or more away; 10% sits at that boundary. I tested
+  5%, 10%, 15% and 20%: test F1 stays 0.934-0.937, false alarms stay 4.7%, and
+  real-error and clean-answer results do not change. The conversion tolerance
+  (1/3/5%) only matters at 1%, where more correct conversions get flagged.
 - *Your F1 on SIGIR (0.13) is lower than the paper's 0.616 - why?* The 0.616
   comes from flagging every answer with a number (I reproduce it: 0.611). It
   flags 100% of correct answers too. SIGIR failures are mostly not number
@@ -86,5 +88,5 @@ published F1 0.616.)
 1. Llama-3.1-8B answers (access granted) and the 2023 vs 2025 error-rate comparison.
 2. Check the 200 labels myself; second labeller for 30 rows; Cohen's kappa.
 3. Literature table: how each detector handles numbers.
-4. Sensitivity of the tolerance (5%, 10%, 15%) and better context matching.
+4. Better context matching (tolerance sensitivity done: results are stable).
 5. Report and paper writing.

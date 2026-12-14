@@ -183,3 +183,19 @@ Code: `src/numcheck.py`, tests `tests/test_numcheck.py`, scores
   on SIGIR only comes from flagging everything, which is useless in practice
   (every correct answer with a number is also flagged). This is why an
   error-typed benchmark with controls is needed.
+
+## 14 Dec 2026 - Tolerance sensitivity
+- `python -m src.sensitivity` changes one tolerance at a time and re-scores
+  the test set, the real RAGTruth errors and the clean RAGTruth answers
+  (results/tolerance_sensitivity.csv).
+- Hedge tolerance 5% / 10% / 15% / 20%: test F1 0.937 / 0.935 / 0.934 / 0.934,
+  false alarms 4.7% throughout, rounding errors caught 77.9 -> 77.2%, real
+  errors caught 54.7% and clean false alarms 5.8% unchanged.
+- Conversion tolerance 1% / 3% / 5%: 1% wrongly flags more correct
+  conversions (8.7% vs 6.5%) and gives test false alarms 5.2%; 3% and 5% are equal.
+- So the results do not hinge on the exact values: few answers are hedged,
+  and a loose match also needs a shared context word. 10% and 3% are kept.
+- The 4 correct "about" roundings that are flagged are not tolerance problems:
+  in 2 the flag is on another number in the answer (the original answer is
+  flagged too), in 2 the rounded number has no shared context word with the
+  passage (for example the answer is only "about $75,000").
