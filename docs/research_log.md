@@ -162,3 +162,24 @@ Code: `src/numcheck.py`, tests `tests/test_numcheck.py`, scores
     precision 0.71). The published 0.616 comes from flagging every answer
     with a number (precision = share of failures). The hybrid with a
     meaning-based detector is needed here; scored by `python -m src.hybrid`.
+
+## 14 Dec 2026 - Detectors and hybrid on SIGIR (461)
+- Ran LettuceDetect, HHEM and MiniCheck on the 461 SIGIR answers in Colab
+  (notebook section 6), saved as results/detector_predictions/sigir_*.csv.
+  `python -m src.hybrid` scores everything into results/hybrid_scores.csv.
+- All 461 answers (F1 / false alarm rate): numcheck 0.051 / 0.007,
+  LettuceDetect 0.126 / 0.007, HHEM 0.239 / 0.030, MiniCheck 0.393 / 0.126.
+  Best hybrid: numcheck OR MiniCheck 0.403 / 0.130; numcheck OR HHEM 0.253 / 0.033.
+- The 157 answers where my extractor finds a number (the paper counts 164),
+  69 of them failures:
+  - flag every answer with a number: P 0.439, R 1.0, F1 0.611, false alarms 100%.
+    This matches the published 0.445 / 1.0 / 0.616, so the published number
+    detector is this trivial baseline.
+  - numcheck: P 0.714, R 0.072, F1 0.132, false alarms 2.3%.
+  - numcheck OR MiniCheck: P 0.564, R 0.319, F1 0.407, false alarms 19.3%.
+- Meaning: SIGIR's FAILURE label is about the whole answer (wrong, incomplete,
+  off-topic), not about number faithfulness; only 4 of 191 failures hold a
+  number missing from the sources. Every detector scores low here. A high F1
+  on SIGIR only comes from flagging everything, which is useless in practice
+  (every correct answer with a number is also flagged). This is why an
+  error-typed benchmark with controls is needed.

@@ -13,6 +13,12 @@
      heuristic as the paper describes it reaches F1 0.05-0.10.
    - Table 3: GPT-4o-mini catches 22/73 = 0.301, the paper prints 0.257 (= 49/191).
    - Only 4 of the 191 SIGIR failures contain a number missing from the sources.
+   - I ran all detectors on SIGIR too. On the 157 answers with numbers,
+     "flag every answer with a number" gives P 0.439 / R 1.0 / F1 0.611, the
+     same as the published 0.445 / 1.0 / 0.616, but with 100% false alarms.
+     Every real detector scores low (best: numcheck OR MiniCheck, F1 0.41),
+     because SIGIR's FAILURE label is about the whole answer, not numbers.
+     So SIGIR cannot measure number checking - the reason for my benchmark.
 
 3. **Objective 2 - the benchmark (2 min).**
    - 949 examples: 303 correct answers (RAGTruth test split + SIGIR), each with
@@ -64,15 +70,21 @@
 - *Why 10% for "about"?* Planted correct roundings are within 2.5%, planted
   rounding errors are 10% or more away; 10% sits at that boundary. The value
   can be varied as a sensitivity check (future work).
+- *Your F1 on SIGIR (0.13) is lower than the paper's 0.616 - why?* The 0.616
+  comes from flagging every answer with a number (I reproduce it: 0.611). It
+  flags 100% of correct answers too. SIGIR failures are mostly not number
+  errors, so no number checker can score high there; precision 0.71 with 2%
+  false alarms is the meaningful part.
 - *Do current models still make number errors?* Fewer, but yes: Qwen3-8B
   invented a count and changed 375 to 350 degrees.
 
 ## What is left (the remaining ~20%)
 
-1. Hybrid on SIGIR 461 (detector runs in Colab, section 6) and comparison with
-   the published F1 0.616.
-2. Llama-3.1-8B answers (access granted) and the 2023 vs 2025 error-rate comparison.
-3. Check the 200 labels myself; second labeller for 30 rows; Cohen's kappa.
-4. Literature table: how each detector handles numbers.
-5. Sensitivity of the tolerance (5%, 10%, 15%) and better context matching.
-6. Report and paper writing.
+(Done today: all detectors and the hybrid on SIGIR 461, compared with the
+published F1 0.616.)
+
+1. Llama-3.1-8B answers (access granted) and the 2023 vs 2025 error-rate comparison.
+2. Check the 200 labels myself; second labeller for 30 rows; Cohen's kappa.
+3. Literature table: how each detector handles numbers.
+4. Sensitivity of the tolerance (5%, 10%, 15%) and better context matching.
+5. Report and paper writing.
