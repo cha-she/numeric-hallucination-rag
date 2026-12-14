@@ -1,0 +1,78 @@
+# Progress demo - 15 Dec 2026
+
+## Order of the demo (about 8-10 minutes)
+
+1. **Problem (1 min).** RAG answers can get numbers wrong in ways that sound right:
+   45 minutes becomes 45 hours, 2015 becomes 2018, $23,373 becomes $20,000.
+   General detectors judge meaning, and a changed number barely changes meaning.
+
+2. **Objective 1 - reproducing SIGIR 2026 (1 min).**
+   - Table 2 reproduces exactly from the released predictions.
+   - The released "number detector" flags every answer that contains a number:
+     recall 1.0, precision 0.445 = just the share of failures. The exact-match
+     heuristic as the paper describes it reaches F1 0.05-0.10.
+   - Table 3: GPT-4o-mini catches 22/73 = 0.301, the paper prints 0.257 (= 49/191).
+   - Only 4 of the 191 SIGIR failures contain a number missing from the sources.
+
+3. **Objective 2 - the benchmark (2 min).**
+   - 949 examples: 303 correct answers (RAGTruth test split + SIGIR), each with
+     one planted error per type: value 231, unit 173, rounding 145, date 18.
+   - Controls that must NOT be flagged: "about" roundings (33) and correct unit
+     conversions (46). This is what SIGIR did not have.
+   - Real errors: 666 RAGTruth hallucinated spans contain a number; 200 labelled,
+     150 are numerical errors (101 invented numbers, 18 correct conversions that
+     the annotators still marked).
+   - Current model: Qwen3-8B answered 300 questions with the RAGTruth prompt.
+     3 of 115 answers with numbers have a number problem (2.6%).
+
+4. **Objective 3 - existing detectors (2 min).** Show `results/charts/flagged_by_error_type.png`.
+   - LettuceDetect and HHEM catch only ~17% of unit errors.
+   - MiniCheck catches most errors but flags 52% of correct answers and 87% of
+     correct conversions, and is about 200x slower.
+   - LettuceDetect flags 70% of correct conversions.
+
+5. **Objective 4 - my number checker (2 min).** Show `results/charts/overall_f1_false_alarms.png`,
+   then run the demo live:
+   ```
+   python -m src.demo
+   python -m src.demo --qwen
+   ```
+   - F1 0.935, false alarms 4.7%, ~5 ms per answer (development score).
+   - Unseen data: 55% of real RAGTruth numerical errors caught; 5.8% false
+     alarms on 1,427 correct RAGTruth answers; Qwen: flags exactly the 3 real cases.
+
+6. **What is left (1 min)** - see below.
+
+## Honest limitations to say before anyone asks
+
+- The checker's rules were refined on the 949 test set, so 0.935 is a
+  development score. The unseen-data results are the fair ones.
+- Context errors: a number that exists in the passage but belongs to something
+  else is accepted. This needs a meaning-based model - the reason for the hybrid.
+- The labels of the 200 real spans were pre-filled with AI help and are being
+  checked by me; a second person labels 30 for Cohen's kappa.
+- Date errors are few (18).
+- The planted errors are made by rules, so they may be easier than real ones.
+
+## Likely viva questions
+
+- *Why not just use GPT-4 / Claude as a judge?* Cost and reproducibility; free
+  models only. An LLM judge is an optional extension.
+- *Why accept correct conversions when RAGTruth marks them as hallucinations?*
+  "450°F (232°C)" says the same thing as the passage; flagging it would make the
+  detector fire on correct, helpful answers. This is a stated design choice.
+- *Why 10% for "about"?* Planted correct roundings are within 2.5%, planted
+  rounding errors are 10% or more away; 10% sits at that boundary. The value
+  can be varied as a sensitivity check (future work).
+- *Do current models still make number errors?* Fewer, but yes: Qwen3-8B
+  invented a count and changed 375 to 350 degrees.
+
+## What is left (the remaining ~20%)
+
+1. Hybrid on SIGIR 461 (detector runs in Colab, section 6) and comparison with
+   the published F1 0.616.
+2. Llama-3.1-8B answers (access granted) and the 2023 vs 2025 error-rate comparison.
+3. Check the 200 labels myself; second labeller for 30 rows; Cohen's kappa.
+4. Literature table: how each detector handles numbers.
+5. Sensitivity of the tolerance (5%, 10%, 15%) and better context matching.
+6. Report and paper writing.

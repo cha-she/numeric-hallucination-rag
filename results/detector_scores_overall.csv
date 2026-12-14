@@ -1,3 +1,7 @@
 detector,n,precision,recall,f1,false_alarm_rate,ms_per_answer
 flag_any_number,949,0.597,1.0,0.748,1.0,
 exact_match,949,0.887,0.111,0.197,0.021,
+numcheck,949,0.966,0.907,0.935,0.047,5.5
+lettucedetect,949,0.77,0.39,0.518,0.173,63.4
+hhem,949,0.797,0.291,0.426,0.11,54.0
+minicheck,949,0.698,0.933,0.798,0.599,1152.4

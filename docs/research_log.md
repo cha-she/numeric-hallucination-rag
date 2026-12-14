@@ -107,3 +107,58 @@ Gemini: `python -m src.generate_gemini --model <name>`
 - Same prompt as RAGTruth (its stored 'prompt' field) and the same temperature
   (0.7), so the 2023 and current answers can be compared on equal terms.
 - Llama-3.1-8B is the newer version of the Llama-2 models in RAGTruth.
+
+## 13 Dec 2026 - Qwen3-8B answers
+
+Notebook: `notebooks/generate_answers.ipynb`, output `data/processed/answers_Qwen3-8B.csv`
+
+- 300 answers, none empty, no thinking text. 115 contain a number.
+- The number checker flags 3; all 3 are real problems when checked by hand
+  (`data/processed/qwen_number_checks.csv`): an invented count, an oven
+  temperature and time not in the passages, and 350 degrees where the passage
+  says 375. So about 2.6% of the answers with numbers, compared with the
+  2023 models in RAGTruth (to be counted the same way).
+- A first exact-text check flagged 10, but 7 were false alarms: numbers from
+  the question, step numbers, ranges ("$100-$300") and number words.
+- Detectors run in Colab (`notebooks/run_detectors.ipynb`); LettuceDetect took
+  about 1 minute for the 949 test examples on a T4.
+
+## 14 Dec 2026 - Number checker (Objective 4, stage 1)
+
+Code: `src/numcheck.py`, tests `tests/test_numcheck.py`, scores
+`python -m src.score_detectors` and `python -m src.evaluate_numcheck`
+
+- Finds each quantity (number + unit, currency, percent, year, day), converts
+  units with pint, and matches against the passages and the question:
+  plain numbers must be equal at the precision written, "about/around" allows
+  10% with a shared context word, a bracketed conversion may match the value
+  before it within 3%, years and days must be equal. Limits ("at least",
+  "up to") are not hedges. A unit conflict ("24 days" when the passage says
+  "24 hours") is a contradiction.
+- Test set (949): precision 0.966, recall 0.907, F1 0.935, false alarms 4.7%,
+  about 3-15 ms per answer. Caught: value 96%, unit 94%, date 100%,
+  rounding 78%. Wrongly flagged: originals 3.6%, "about" roundings 12%,
+  conversions 6.5%. Exact-match heuristic: F1 0.197.
+- These rules were refined by reading the checker's mistakes on this same
+  set, so this is a development score. Changes made and why:
+  1. a number with a unit is not supported by the same number with no unit
+     or another unit;
+  2. only approximation words are hedges, and only in the answer;
+  3. loose matches need a shared context word;
+  4. loose unit spellings in passages ("375 degree F", "250 F", "79 degrees")
+     and ranges with "or"/"and";
+  5. number words in the passages ("five to seven hours").
+  A context-conflict rule was also tried (F1 0.936 -> 0.937) and left off.
+- Remaining misses: the changed value appears elsewhere in the passage for
+  another thing (context errors), and passages with no scale ("79 degrees").
+- Unseen data:
+  - Real RAGTruth numerical errors (150 hand-labelled spans): 54.7% caught;
+    invented numbers about 69%. Correct conversions that RAGTruth marked as
+    hallucinations are accepted on purpose, which explains most misses.
+  - 1,427 RAGTruth train answers with no hallucination label and a number:
+    5.8% flagged (false alarms, or errors the annotators missed).
+  - SIGIR 461: only 4 of the 191 failures contain a number missing from the
+    sources, so a number check alone cannot recover them (F1 0.05 on all 461,
+    precision 0.71). The published 0.616 comes from flagging every answer
+    with a number (precision = share of failures). The hybrid with a
+    meaning-based detector is needed here; scored by `python -m src.hybrid`.

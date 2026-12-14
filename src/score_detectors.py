@@ -4,6 +4,7 @@ Detectors scored here:
     flag_any_number  flags every answer that contains a number (what the released
                      SIGIR predictions do)
     exact_match      the SIGIR heuristic as the paper describes it (src/baselines.py)
+    numcheck         our number checker (src/numcheck.py), runs here on the laptop
     lettucedetect, hhem, minicheck
                      read from results/detector_predictions/<name>.csv, made in
                      notebooks/run_detectors.ipynb (skipped if the file is not there yet)
@@ -18,12 +19,14 @@ Two tables are printed and saved to results/:
 Run from the project folder:
     python -m src.score_detectors
 """
+import time
 from pathlib import Path
 
 import pandas as pd
 
 from src.baselines import exact_match_heuristic, find_numbers
 from src.metrics import scores
+from src.numcheck import check_answer
 
 ROOT = Path(__file__).resolve().parent.parent
 TEST_SET = ROOT / "data" / "processed" / "numeric_test_set.csv"
@@ -40,6 +43,11 @@ def load_predictions(test):
     preds["flag_any_number"] = ["FAILURE" if find_numbers(a) else "CORRECT" for a in test["answer"]]
     preds["exact_match"] = [exact_match_heuristic(a, p).replace("NO_NUMBERS", "CORRECT")
                             for a, p in zip(test["answer"], test["passages"])]
+
+    start = time.time()
+    preds["numcheck"] = [check_answer(a, p, q)["verdict"].replace("NO_NUMBERS", "CORRECT")
+                         for a, p, q in zip(test["answer"], test["passages"], test["question"])]
+    seconds["numcheck"] = (time.time() - start) / len(test)
 
     for name in ["lettucedetect", "hhem", "minicheck"]:
         path = PREDICTIONS / f"{name}.csv"

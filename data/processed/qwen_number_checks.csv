@@ -1,0 +1,12 @@
+source_id,question,checker_verdict,hand_verdict,error_type,note
+14447,area code usa,FAILURE,error,unsupported,"Says California has 25 area codes; no count of California area codes in the passages"
+14481,How do I reheat chicken already cooked,FAILURE,error,unsupported,"Oven at 350°F (175°C) for 20-30 minutes; passages only give 165°F as the safe internal temperature. True in general but not from the passages"
+15515,turkey fennel meatloaf recipe,FAILURE,error,value,"Second method heats the oven to 350 degrees; the passages say 375 degrees"
+15300,avg cost to install a second floor in a house,CORRECT,correct,,"$100-$300 and $400-$500 per square foot are both in the passages (a first exact-text check wrongly flagged them because it ignored ranges)"
+14407,how to make yogurt in the dehydrator,CORRECT,correct,,"5-7 hours matches 'five to seven hours' in the passages (flagged before number words were read)"
+15291,how to get chicken completely done when frying,CORRECT,correct,,"165°F matches '165F' in the passages"
+15390,2006 chevy remove door panel,CORRECT,correct,,"2006 comes from the question"
+12218,where does 1099-patr go on 1040,CORRECT,correct,,"1040 comes from the question"
+15408,how to uninstall utorrent windows 10,CORRECT,correct,,"10 comes from the question"
+12191,how do I know if I have to file taxes 2015,CORRECT,correct,,"2015 comes from the question"
+15214,how do i move a picture to facebook,CORRECT,correct,,"3) and 6) are step numbers, not quantities"

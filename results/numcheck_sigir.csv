@@ -1,0 +1,6 @@
+data,n,precision,recall,f1,false_alarm_rate
+"SIGIR, published number detector",164,0.445,1.0,0.616,1.0
+"SIGIR, exact_match, answers with numbers",170,0.5,0.027,0.052,0.021
+"SIGIR, exact_match, all 461 answers",461,0.5,0.01,0.021,0.007
+"SIGIR, numcheck, answers with numbers",170,0.714,0.068,0.125,0.021
+"SIGIR, numcheck, all 461 answers",461,0.714,0.026,0.051,0.007

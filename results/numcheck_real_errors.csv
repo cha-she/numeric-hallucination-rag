@@ -1,0 +1,11 @@
+error_type,n,caught
+all,150,54.7
+unsupported,101,68.3
+conversion,18,5.6
+value,8,50.0
+context,7,0.0
+rounding,4,75.0
+unit,4,0.0
+derived,3,100.0
+date,3,0.0
+calculation,2,100.0
